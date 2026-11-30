@@ -4,9 +4,13 @@ Gerado por `scripts/guia.mjs`. Leia inteiro antes de montar uma tela com o Marco
 
 ## Como ligar num projeto (React 19 com Vite)
 
+O pacote vem dentro da skill do Marco Zero, em `assets/marco-zero-ui/`. Instale a partir do arquivo, com o caminho completo da skill na máquina:
+
 ```bash
-npm install github:ludsonmane/marco-zero-ui lucide-react
+npm install "CAMINHO_DA_SKILL/assets/marco-zero-ui/marco-zero-ui-0.1.0.tgz" lucide-react
 ```
+
+A pasta da skill costuma ser `~/.claude/skills/marco-zero`. No Windows, escreva o caminho inteiro, como `C:/Users/SEU_USUARIO/.claude/skills/marco-zero`.
 
 Na entrada do projeto:
 
@@ -41,6 +45,7 @@ A raiz da tela leva a classe `mz`. O fundo da página leva `mz mz-mesa`. Os íco
 - A trava do clique duplo mora no dado: antes de gravar, confira se já foi gravado.
 - Nunca `alert`, `confirm` ou `prompt`: use Janela e Avisos.
 - Eventos e estados usam os nomes do React Aria: `onPress`, `isDisabled`, `isSelected`, `value`, `onChange`.
+- Blocagem dos números: numa faixa de números, todos têm o mesmo tamanho, começam na mesma linha e nenhum passa da coluna. A ênfase vem da cor, não de um tamanho que não cabe.
 - Quando faltar uma peça, monte com os fundamentos (`var(--tinta)`, `var(--espaco-16)`, `var(--raio-m)`) e avise que a peça não existe.
 
 
@@ -432,6 +437,8 @@ Cartão de número mostra um número que resume a tela, com o contexto embaixo.
 - Número que é soma de partes mostra as partes: "30 pessoas: 25 adultos e 5 crianças".
 - O número anima do valor antigo para o novo.
 - Nunca use número de enfeite. Cada cartão responde uma pergunta de quem abre a tela.
+- Numa faixa de cartões, todos os números têm o mesmo tamanho e começam na mesma linha, com rótulo de uma ou de duas linhas.
+- O número nunca passa da largura do cartão: ele encolhe junto com ela.
 
 ## BarrasMeta
 
@@ -634,6 +641,70 @@ Dica explica um controle quando o mouse para em cima ou o foco chega nele.
 - Botão desabilitado usa a dica para dizer o que falta.
 - Nada essencial mora só na dica: no celular não existe mouse parado.
 - Aparece depois de meio segundo e some ao sair.
+
+## Alerta
+
+```tsx
+<Alerta tom="atencao" titulo="Conserte primeiro: taxa de clique, 0,6%">Troque os 3 primeiros segundos do vídeo.</Alerta>
+<Alerta tom="perigo" titulo="Números da Meta indisponíveis">Inscritos e Ideias seguem funcionando.</Alerta>
+```
+
+Alerta em linha avisa algo que vale para a área inteira e fica na tela até a situação mudar.
+
+- Tons: `neutro`, `atencao` (laranja), `perigo` (vermelho), `positivo` e `info`.
+- O título diz o que houve. O texto diz o que foi preservado e como resolver.
+- Para confirmar uma ação que acabou de acontecer, use o aviso (`useAviso`), que some sozinho.
+
+# Dados
+
+## Recolhivel
+
+```tsx
+<Recolhivel titulo="Todos os números, em tabela">{tabela}</Recolhivel>
+```
+
+Recolhível guarda um conteúdo de apoio que a pessoa abre se quiser.
+
+- O painel abre com o gráfico. A tabela dos mesmos números fica por último, recolhida.
+- O título diz o que tem dentro.
+
+# Entrada
+
+## CampoPeriodo
+
+```tsx
+import { lerData } from 'marco-zero-ui';
+<CampoPeriodo rotulo="Período" rotuloEscondido valor={{ inicio: lerData('2026-11-23'), fim: lerData('2026-11-29') }} aoMudar={setPeriodo} maximo={lerData('2026-11-30')} />
+```
+
+Período escolhe duas datas, digitando ou no calendário.
+
+- Numa barra de ferramentas o rótulo fica escondido de quem enxerga (`rotuloEscondido`).
+- Datas no formato dia, mês e ano, com a semana começando no domingo.
+
+## CampoDataHora
+
+```tsx
+import { lerDataHora } from 'marco-zero-ui';
+<CampoDataHora rotulo="dia e hora da aula" valor={lerDataHora('2026-12-05T10:00')} aoMudar={setQuando} obrigatorio ajuda="Horário de Brasília." />
+```
+
+Data com hora escolhe um dia e um horário, em 24 horas.
+
+- É um campo em bloco, para formulário.
+- Horário sempre de Brasília, e isso fica escrito na ajuda.
+
+# Ações
+
+## BotaoLink
+
+```tsx
+<BotaoLink href="/admin/inscritos.csv">Baixar planilha</BotaoLink>
+```
+
+Botão que é link leva para outro endereço ou baixa um arquivo, com cara de botão.
+
+- Para uma ação na própria tela, use o `Botao`.
 
 # A tela de prova, inteira
 

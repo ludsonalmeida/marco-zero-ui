@@ -87,6 +87,30 @@ const avisar = useAviso();
 avisar({ texto: 'Baixa de Ana Souza feita.', acao: { texto: 'Desfazer', aoPressionar: desfazer } });
 avisar({ tom: 'erro', texto: 'A reserva não foi gravada. O que você digitou continua no formulário.' });`],
   ['Dica', 'Dica', 'Retorno', `<Dica texto="Reenviar o aviso por WhatsApp"><Botao soIcone icone={<Send />}>Reenviar o aviso</Botao></Dica>`],
+  // as cinco que o painel pediu: ainda sem página no documento de UI, então as regras ficam aqui
+  ['Alerta', '', 'Retorno', `<Alerta tom="atencao" titulo="Conserte primeiro: taxa de clique, 0,6%">Troque os 3 primeiros segundos do vídeo.</Alerta>
+<Alerta tom="perigo" titulo="Números da Meta indisponíveis">Inscritos e Ideias seguem funcionando.</Alerta>`, `Alerta em linha avisa algo que vale para a área inteira e fica na tela até a situação mudar.
+
+- Tons: \`neutro\`, \`atencao\` (laranja), \`perigo\` (vermelho), \`positivo\` e \`info\`.
+- O título diz o que houve. O texto diz o que foi preservado e como resolver.
+- Para confirmar uma ação que acabou de acontecer, use o aviso (\`useAviso\`), que some sozinho.`],
+  ['Recolhivel', '', 'Dados', `<Recolhivel titulo="Todos os números, em tabela">{tabela}</Recolhivel>`, `Recolhível guarda um conteúdo de apoio que a pessoa abre se quiser.
+
+- O painel abre com o gráfico. A tabela dos mesmos números fica por último, recolhida.
+- O título diz o que tem dentro.`],
+  ['CampoPeriodo', '', 'Entrada', `import { lerData } from 'marco-zero-ui';
+<CampoPeriodo rotulo="Período" rotuloEscondido valor={{ inicio: lerData('2026-11-23'), fim: lerData('2026-11-29') }} aoMudar={setPeriodo} maximo={lerData('2026-11-30')} />`, `Período escolhe duas datas, digitando ou no calendário.
+
+- Numa barra de ferramentas o rótulo fica escondido de quem enxerga (\`rotuloEscondido\`).
+- Datas no formato dia, mês e ano, com a semana começando no domingo.`],
+  ['CampoDataHora', '', 'Entrada', `import { lerDataHora } from 'marco-zero-ui';
+<CampoDataHora rotulo="dia e hora da aula" valor={lerDataHora('2026-12-05T10:00')} aoMudar={setQuando} obrigatorio ajuda="Horário de Brasília." />`, `Data com hora escolhe um dia e um horário, em 24 horas.
+
+- É um campo em bloco, para formulário.
+- Horário sempre de Brasília, e isso fica escrito na ajuda.`],
+  ['BotaoLink', '', 'Ações', `<BotaoLink href="/admin/inscritos.csv">Baixar planilha</BotaoLink>`, `Botão que é link leva para outro endereço ou baixa um arquivo, com cara de botão.
+
+- Para uma ação na própria tela, use o \`Botao\`.`],
 ];
 
 const marca = readFileSync(join(RAIZ, 'documento', 'project', 'README.md'), 'utf8').trim();
@@ -98,9 +122,13 @@ Gerado por \`scripts/guia.mjs\`. Leia inteiro antes de montar uma tela com o Mar
 
 ## Como ligar num projeto (React 19 com Vite)
 
+O pacote vem dentro da skill do Marco Zero, em \`assets/marco-zero-ui/\`. Instale a partir do arquivo, com o caminho completo da skill na máquina:
+
 \`\`\`bash
-npm install github:ludsonmane/marco-zero-ui lucide-react
+npm install "CAMINHO_DA_SKILL/assets/marco-zero-ui/marco-zero-ui-0.1.0.tgz" lucide-react
 \`\`\`
+
+A pasta da skill costuma ser \`~/.claude/skills/marco-zero\`. No Windows, escreva o caminho inteiro, como \`C:/Users/SEU_USUARIO/.claude/skills/marco-zero\`.
 
 Na entrada do projeto:
 
@@ -135,16 +163,17 @@ A raiz da tela leva a classe \`mz\`. O fundo da página leva \`mz mz-mesa\`. Os 
 - A trava do clique duplo mora no dado: antes de gravar, confira se já foi gravado.
 - Nunca \`alert\`, \`confirm\` ou \`prompt\`: use Janela e Avisos.
 - Eventos e estados usam os nomes do React Aria: \`onPress\`, \`isDisabled\`, \`isSelected\`, \`value\`, \`onChange\`.
+- Blocagem dos números: numa faixa de números, todos têm o mesmo tamanho, começam na mesma linha e nenhum passa da coluna. A ênfase vem da cor, não de um tamanho que não cabe.
 - Quando faltar uma peça, monte com os fundamentos (\`var(--tinta)\`, \`var(--espaco-16)\`, \`var(--raio-m)\`) e avise que a peça não existe.
 
 `;
 let grupo = '';
-for (const [nome, pasta, g, exemplo] of PECAS) {
+for (const [nome, pasta, g, exemplo, regrasDaqui] of PECAS) {
   if (g !== grupo) {
     grupo = g;
     s += `\n# ${g}\n`;
   }
-  s += `\n## ${nome}\n\n\`\`\`tsx\n${exemplo}\n\`\`\`\n\n${regras(pasta)}\n`;
+  s += `\n## ${nome}\n\n\`\`\`tsx\n${exemplo}\n\`\`\`\n\n${pasta ? regras(pasta) : regrasDaqui}\n`;
 }
 s += `\n# A tela de prova, inteira\n\nÉ a referência de como juntar as peças. Fica em \`exemplos/src/TelaReservas.tsx\`.\n\n\`\`\`tsx\n${telaDeProva}\n\`\`\`\n\n# O livro da marca\n\n${marca}\n`;
 writeFileSync(join(RAIZ, 'GUIA.md'), s, 'utf8');

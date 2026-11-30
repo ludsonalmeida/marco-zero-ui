@@ -411,7 +411,10 @@ button.mz-bloco, .mz-bloco--linha { cursor: pointer; }
 .mz-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .mz-cartao { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px 20px; background: var(--mz-papel); border-radius: var(--mz-raio-g); }
 .mz-cartao__rotulo { font: 500 13px/16px var(--mz-mono); color: var(--mz-suave); }
-.mz-cartao__numero { display: flex; align-items: baseline; gap: 8px; font: 900 44px/48px var(--mz-sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+/* blocagem dos números: o número acompanha a largura do cartão e nunca passa dela; o rótulo reserva duas linhas para os números de uma faixa começarem juntos */
+.mz-cartao { container-type: inline-size; }
+.mz-cartao__rotulo { display: flex; align-items: flex-end; min-height: 32px; }
+.mz-cartao__numero { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; font: 900 clamp(26px, 20cqw, 44px)/1.1 var(--mz-sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .mz-cartao__numero small { font: 600 16px/24px var(--mz-sans); letter-spacing: 0; color: var(--mz-suave); }
 .mz-cartao__nota { font: 400 14px/20px var(--mz-sans); color: var(--mz-suave); }
 .mz-cartao--destaque { background: var(--mz-destaque-claro); }

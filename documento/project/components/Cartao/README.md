@@ -8,3 +8,5 @@ Cartão de número mostra um número que resume a tela, com o contexto embaixo.
 - Número que é soma de partes mostra as partes: "30 pessoas: 25 adultos e 5 crianças".
 - O número anima do valor antigo para o novo.
 - Nunca use número de enfeite. Cada cartão responde uma pergunta de quem abre a tela.
+- Numa faixa de cartões, todos os números têm o mesmo tamanho e começam na mesma linha, com rótulo de uma ou de duas linhas.
+- O número nunca passa da largura do cartão: ele encolhe junto com ela.
