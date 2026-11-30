@@ -1,0 +1,84 @@
+/* Marco Zero UI · ajustes para o motor (React Aria): o que só existe quando a peça está viva. */
+
+/* o que abre por cima da página mora fora da raiz, então carrega a base sozinho */
+.mz-flutua { font: 400 16px/24px var(--mz-sans); color: var(--mz-tinta); }
+.mz-flutua[data-trigger='Select'], .mz-flutua--largura { min-width: var(--trigger-width); }
+.mz-flutua[data-exiting] { animation: mz-some var(--mz-d1) linear both; }
+@keyframes mz-some { to { opacity: 0; } }
+
+/* bloco de campo: o clique em qualquer ponto leva ao campo */
+.mz-bloco { cursor: text; }
+.mz-bloco:has(.mz-filtro), .mz-bloco:has(.mz-chave) { cursor: default; }
+.mz-bloco .mz-bloco__rotulo { cursor: inherit; }
+.mz-campo__rotulo { cursor: default; }
+
+/* filtro feito com rádio do motor */
+.mz-filtro__item { cursor: pointer; user-select: none; }
+.mz-filtro--cheio { display: flex; width: 100%; }
+.mz-filtro--cheio .mz-filtro__item { flex: 1; justify-content: center; }
+
+/* caixa de marcar e chave vivas */
+.mz-marcar[data-selected] .mz-marcar__caixa { background: var(--mz-tinta); border-color: var(--mz-tinta); color: var(--mz-papel); }
+.mz-marcar[data-indeterminate] .mz-marcar__caixa { background-color: var(--mz-tinta); border-color: var(--mz-tinta); color: transparent; background-image: linear-gradient(var(--mz-papel) 0 0); background-size: 10px 2px; background-position: center; background-repeat: no-repeat; }
+.mz-marcar[data-focus-visible] .mz-marcar__caixa { outline: 2px solid var(--mz-azul); outline-offset: 2px; }
+.mz-marcar[data-disabled] { color: var(--mz-suave); cursor: not-allowed; }
+.mz-chave[data-disabled] { color: var(--mz-suave); cursor: not-allowed; }
+.mz-chave[data-disabled] .mz-chave__trilho { background: var(--mz-nevoa-forte); }
+.mz-bloco--linha:has([data-selected]) .mz-bloco__icone { background: var(--mz-destaque-claro); color: var(--mz-destaque-forte); }
+
+/* janela viva: a caixa é do motor, o conteúdo é a seção de dentro */
+.mz-fundo-janela { z-index: 100; }
+.mz-fundo-janela[data-exiting] { animation: mz-some var(--mz-d1) linear both; }
+.mz-janela > section { display: flex; flex-direction: column; min-height: 0; max-height: calc(100dvh - 32px); outline-style: none; }
+
+/* calendário vivo */
+.mz-calendario table { width: 100%; border-collapse: separate; border-spacing: 2px; }
+.mz-calendario th { height: 28px; padding: 0; font: 500 13px/16px var(--mz-mono); color: var(--mz-suave); text-transform: lowercase; }
+.mz-calendario td { padding: 0; }
+.mz-dia[data-outside-month] { display: none; }
+.mz-dia[data-disabled], .mz-dia[data-unavailable] { color: var(--mz-fraca); cursor: default; }
+.mz-dia { width: 100%; outline-style: none; }
+.mz-dia[data-focus-visible] { outline: 2px solid var(--mz-azul); outline-offset: 2px; }
+
+/* dica viva: quem posiciona é o motor */
+.mz-balao { padding: 6px 10px; border-radius: var(--mz-raio-p); background: var(--mz-tinta); color: var(--mz-papel); font: 400 14px/20px var(--mz-sans); box-shadow: var(--mz-sombra-1); animation: mz-aparece var(--mz-d1) linear both; }
+.mz-balao[data-exiting] { animation: mz-some 90ms linear both; }
+.mz-balao[data-placement='top'] { margin-bottom: 8px; }
+.mz-balao[data-placement='bottom'] { margin-top: 8px; }
+
+/* avisos: uma região fixa embaixo, no centro */
+.mz-avisos { position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+.mz-avisos .mz-aviso { pointer-events: auto; max-width: 100%; }
+.mz-avisos--acima-da-barra { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+
+/* abas vivas */
+.mz-aba { outline-style: none; }
+.mz-aba[data-focus-visible] { outline: 2px solid var(--mz-azul); outline-offset: -2px; }
+.mz-abas-painel { outline-style: none; }
+
+/* envio de arquivo vivo */
+.mz-envio[data-focus-visible] { border-color: var(--mz-azul); }
+
+/* número que acabou de mudar pisca uma vez */
+.mz-mudou { animation: mz-mudou 700ms var(--mz-sai); }
+@keyframes mz-mudou { 0% { background: var(--mz-lima); } 100% { background: transparent; } }
+
+/* só para leitor de tela */
+.mz-so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* chave dentro do bloco: quem sabe se está ligada é o bloco inteiro */
+.mz-bloco[data-selected] .mz-chave__trilho { background: var(--mz-destaque-forte); }
+.mz-bloco[data-selected] .mz-chave__trilho::before { transform: translateX(16px); }
+.mz-bloco[data-pressed] .mz-chave__trilho::before { transform: scaleX(1.15); }
+.mz-bloco[data-selected][data-pressed] .mz-chave__trilho::before { transform: translateX(14px) scaleX(1.15); }
+.mz-bloco--linha[data-focus-visible] { border-color: var(--mz-azul); box-shadow: inset 0 0 0 1px var(--mz-azul), 0 0 0 4px var(--mz-azul-claro); }
+.mz-bloco--linha:focus-within:not([data-focus-visible]) { border-color: var(--mz-borda); box-shadow: none; }
+.mz-bloco--linha:focus-within:not([data-focus-visible]) .mz-bloco__icone { background: var(--mz-nevoa); color: var(--mz-suave); }
+.mz-bloco--linha[data-selected]:focus-within:not([data-focus-visible]) .mz-bloco__icone { background: var(--mz-destaque-claro); color: var(--mz-destaque-forte); }
+
+/* topo: o nome nunca quebra */
+.mz-topo strong { white-space: nowrap; }
+.mz-topo .mz-etiqueta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* o texto da chave em bloco pode quebrar em duas linhas */
+.mz-bloco--linha .mz-bloco__valor { white-space: normal; }

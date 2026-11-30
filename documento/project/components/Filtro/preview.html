@@ -1,0 +1,22 @@
+<!-- @dsCard group="Entrada" height=150 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:wght@400;600;700;900&display=swap">
+<style>
+  body { margin: 0; background: var(--mz-papel); }
+  .pv { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .leg { font: 500 13px/16px "Source Code Pro", ui-monospace, monospace; color: #505050; }
+  .w240 { width: 240px; } .w280 { width: 280px; } .w220 { width: 220px; }
+  
+</style>
+</head>
+<body>
+<div class="mz pv">
+<div class="fila"><div class="col"><div class="mz-filtro" role="radiogroup" aria-label="Estado"><button type="button" role="radio" aria-checked="true" class="mz-filtro__item">Todas<span class="mz-filtro__conta">7</span></button><button type="button" role="radio" aria-checked="false" class="mz-filtro__item">Aguardando<span class="mz-filtro__conta">4</span></button><button type="button" role="radio" aria-checked="false" class="mz-filtro__item">Chegou<span class="mz-filtro__conta">2</span></button><button type="button" role="radio" aria-checked="false" class="mz-filtro__item">Cancelada<span class="mz-filtro__conta">1</span></button></div><span class="leg">escolhido: todas</span></div><div class="col"><div class="mz-filtro" role="radiogroup" aria-label="Estado"><button type="button" role="radio" aria-checked="false" class="mz-filtro__item">Todas<span class="mz-filtro__conta">7</span></button><button type="button" role="radio" aria-checked="false" class="mz-filtro__item is-foco">Aguardando<span class="mz-filtro__conta">4</span></button><button type="button" role="radio" aria-checked="true" class="mz-filtro__item">Chegou<span class="mz-filtro__conta">2</span></button><button type="button" role="radio" aria-checked="false" class="mz-filtro__item">Cancelada<span class="mz-filtro__conta">1</span></button></div><span class="leg">escolhido: chegou, com foco em aguardando</span></div></div>
+</div>
+</body>
+</html>

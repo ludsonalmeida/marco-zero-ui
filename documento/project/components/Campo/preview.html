@@ -1,0 +1,24 @@
+<!-- @dsCard group="Entrada" height=412 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:wght@400;600;700;900&display=swap">
+<style>
+  body { margin: 0; background: var(--mz-papel); }
+  .pv { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .leg { font: 500 13px/16px "Source Code Pro", ui-monospace, monospace; color: #505050; }
+  .w240 { width: 240px; } .w280 { width: 280px; } .w220 { width: 220px; }
+  .w300 { width: 300px; } .sep { height: 1px; background: var(--mz-linha); }
+</style>
+</head>
+<body>
+<div class="mz pv">
+<div class="col" style="align-items:stretch"><span class="leg">em bloco, para formulário</span><div class="fila"><div class="w300"><div class="mz-campo-bloco"><label class="mz-bloco "><span class="mz-bloco__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="mz-bloco__meio"><span class="mz-bloco__rotulo">nome do titular<span class="mz-bloco__marca">obrigatório</span></span><input class="mz-bloco__entrada" value="" placeholder="Como está no documento"></span></label><span class="mz-bloco__ajuda">Aparece na lista da recepção.</span></div></div><div class="w300"><div class="mz-campo-bloco"><label class="mz-bloco is-foco"><span class="mz-bloco__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="mz-bloco__meio"><span class="mz-bloco__rotulo">nome do titular<span class="mz-bloco__marca">obrigatório</span></span><input class="mz-bloco__entrada" value="Helena Prado" placeholder="Como está no documento"></span></label><span class="mz-bloco__ajuda">Aparece na lista da recepção.</span></div></div><div class="w300"><div class="mz-campo-bloco"><label class="mz-bloco mz-bloco--erro"><span class="mz-bloco__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2"/></svg></span><span class="mz-bloco__meio"><span class="mz-bloco__rotulo">telefone</span><input class="mz-bloco__entrada" value="61 9999" placeholder=""></span></label><span class="mz-bloco__ajuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Faltam números. Use DDD e 9 dígitos.</span></div></div><div class="w300"><div class="mz-campo-bloco"><label class="mz-bloco mz-bloco--desabilitado"><span class="mz-bloco__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="m16 3-2 18"/></svg></span><span class="mz-bloco__meio"><span class="mz-bloco__rotulo">código da reserva</span><input class="mz-bloco__entrada" value="R-2041" placeholder="" disabled></span></label><span class="mz-bloco__ajuda">Gerado pelo sistema.</span></div></div></div></div>
+<div class="sep"></div>
+<div class="col" style="align-items:stretch"><span class="leg">compacto, para barra de ferramentas</span><div class="fila"><div class="w240"><label class="mz-campo"><span class="mz-campo__rotulo">Nome do titular</span><span class="mz-campo__caixa"><input class="mz-campo__entrada" placeholder="Como está no documento"></span></label></div><div class="w240"><label class="mz-campo"><span class="mz-campo__rotulo">Nome do titular</span><span class="mz-campo__caixa is-foco"><input class="mz-campo__entrada" value="Helena Prado"></span></label></div></div></div>
+</div>
+</body>
+</html>

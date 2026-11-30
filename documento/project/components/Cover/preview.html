@@ -1,0 +1,51 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;900&display=swap">
+<style>
+  body { margin: 0; }
+  .capa { position: relative; width: 960px; height: 300px; overflow: hidden; background: var(--nevoa, #f3f3f3); }
+  .capa svg { position: absolute; inset: 0; }
+  .ponto { fill: var(--borda-campo, #7a7a7a); }
+  .verde { fill: var(--destaque, #00b368); rx: var(--raio-g, 16px); }
+  .tinta { fill: var(--tinta, #131313); rx: var(--raio-m, 10px); }
+  .lima { fill: var(--lima, #c8f542); rx: var(--raio-m, 10px); }
+  .azul { fill: var(--azul, #2f5bff); rx: var(--raio-p, 8px); }
+  .menta { fill: var(--destaque-claro, #e3f7ec); rx: var(--raio-m, 10px); }
+  .texto { position: absolute; left: 48px; bottom: 40px; width: 420px; }
+  .nome { margin: 0; font: 900 72px/0.95 "Source Sans 3", system-ui, sans-serif; letter-spacing: -0.02em; color: var(--tinta, #131313); }
+  .frase { margin: 16px 0 0; font: 400 14px/20px "Source Sans 3", system-ui, sans-serif; color: var(--tinta-suave, #505050); }
+</style>
+</head>
+<body>
+<div class="capa">
+  <!--
+    blocos: destaque 192x192, tinta 144x96, lima 96x96, azul 48x48, destaque-claro 96x108
+    arranjo: grade modular colada, em passos de espaco-48, com tinta e menta saindo pela borda direita e por baixo
+    padrão: grade de pontos a cada espaco-48, a mesa de criação que o sistema usa como fundo de tela (preciso, técnico, letra de máquina)
+    passos e raios: espaco-48 de passo, raio-g no bloco grande, raio-m nos médios, raio-p no pequeno
+  -->
+  <svg viewBox="0 0 960 300" width="960" height="300" aria-hidden="true">
+    <g class="ponto">
+      <circle cx="504" cy="24" r="2"/><circle cx="552" cy="24" r="2"/><circle cx="600" cy="24" r="2"/><circle cx="648" cy="24" r="2"/><circle cx="696" cy="24" r="2"/><circle cx="744" cy="24" r="2"/><circle cx="792" cy="24" r="2"/><circle cx="840" cy="24" r="2"/><circle cx="888" cy="24" r="2"/><circle cx="936" cy="24" r="2"/>
+      <circle cx="504" cy="72" r="2"/><circle cx="552" cy="72" r="2"/><circle cx="600" cy="72" r="2"/>
+      <circle cx="504" cy="120" r="2"/><circle cx="552" cy="120" r="2"/><circle cx="600" cy="120" r="2"/>
+      <circle cx="504" cy="168" r="2"/><circle cx="888" cy="168" r="2"/><circle cx="936" cy="168" r="2"/>
+      <circle cx="504" cy="216" r="2"/><circle cx="840" cy="216" r="2"/>
+      <circle cx="504" cy="264" r="2"/><circle cx="552" cy="264" r="2"/><circle cx="600" cy="264" r="2"/><circle cx="648" cy="264" r="2"/><circle cx="696" cy="264" r="2"/><circle cx="744" cy="264" r="2"/><circle cx="792" cy="264" r="2"/><circle cx="840" cy="264" r="2"/>
+    </g>
+    <rect class="verde" x="624" y="48" width="192" height="192"/>
+    <rect class="tinta" x="816" y="48" width="160" height="96"/>
+    <rect class="lima" x="528" y="144" width="96" height="96"/>
+    <rect class="azul" x="816" y="144" width="48" height="48"/>
+    <rect class="menta" x="864" y="192" width="112" height="124"/>
+  </svg>
+  <div class="texto">
+    <p class="nome">Marco Zero<br>UI</p>
+    <p class="frase">Você fala a tela. Ela sai pronta.</p>
+  </div>
+</div>
+</body>
+</html>

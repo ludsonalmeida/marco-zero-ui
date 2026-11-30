@@ -1,0 +1,24 @@
+<!-- @dsCard group="Ações" height=330 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:wght@400;600;700;900&display=swap">
+<style>
+  body { margin: 0; background: var(--mz-papel); }
+  .pv { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .leg { font: 500 13px/16px "Source Code Pro", ui-monospace, monospace; color: #505050; }
+  .w240 { width: 240px; } .w280 { width: 280px; } .w220 { width: 220px; }
+  
+</style>
+</head>
+<body>
+<div class="mz pv">
+<div class="fila"><div class="col"><button type="button" class="mz-botao mz-botao--criar "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nova reserva</button><span class="leg">criar</span></div><div class="col"><button type="button" class="mz-botao mz-botao--principal ">Criar reserva</button><span class="leg">principal</span></div><div class="col"><button type="button" class="mz-botao mz-botao--secundario ">Cancelar</button><span class="leg">secundário</span></div><div class="col"><button type="button" class="mz-botao mz-botao--quieto ">Limpar filtros</button><span class="leg">quieto</span></div><div class="col"><button type="button" class="mz-botao mz-botao--perigo ">Apagar reserva</button><span class="leg">perigo</span></div></div>
+<div class="fila"><div class="col"><button type="button" class="mz-botao mz-botao--principal ">Criar reserva</button><span class="leg">repouso</span></div><div class="col"><button type="button" class="mz-botao mz-botao--principal is-hover">Criar reserva</button><span class="leg">mouse em cima</span></div><div class="col"><button type="button" class="mz-botao mz-botao--principal is-foco">Criar reserva</button><span class="leg">foco no teclado</span></div><div class="col"><button type="button" class="mz-botao mz-botao--principal is-pressionado">Criar reserva</button><span class="leg">pressionado</span></div><div class="col"><button type="button" class="mz-botao mz-botao--principal "><span class="mz-giro"></span>Criando</button><span class="leg">carregando</span></div><div class="col"><button type="button" class="mz-botao mz-botao--principal is-desabilitado" disabled>Criar reserva</button><span class="leg">desabilitado</span></div></div>
+<div class="fila" style="align-items:flex-end"><div class="col"><button type="button" class="mz-botao mz-botao--secundario mz-botao--p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dar baixa</button><span class="leg">pequeno, 32 px</span></div><div class="col"><button type="button" class="mz-botao mz-botao--secundario "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dar baixa</button><span class="leg">médio, 40 px</span></div><div class="col"><button type="button" class="mz-botao mz-botao--criar mz-botao--g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nova reserva</button><span class="leg">grande, 48 px</span></div></div>
+</div>
+</body>
+</html>

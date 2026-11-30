@@ -1,0 +1,24 @@
+<!-- @dsCard group="Entrada" height=252 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:wght@400;600;700;900&display=swap">
+<style>
+  body { margin: 0; background: var(--mz-papel); }
+  .pv { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .leg { font: 500 13px/16px "Source Code Pro", ui-monospace, monospace; color: #505050; }
+  .w240 { width: 240px; } .w280 { width: 280px; } .w220 { width: 220px; }
+  .w360 { width: 360px; } .sep { height: 1px; background: var(--mz-linha); }
+</style>
+</head>
+<body>
+<div class="mz pv">
+<div class="col" style="align-items:stretch"><span class="leg">em bloco, para formulário</span><div class="fila"><div class="w360"><div class="mz-campo-bloco"><label class="mz-bloco mz-bloco--linha"><span class="mz-bloco__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="mz-bloco__meio"><span class="mz-bloco__rotulo">aviso</span><span class="mz-bloco__valor">Avisar o titular por WhatsApp</span></span><span class="mz-chave is-ligada"><input type="checkbox" checked aria-label="Avisar o titular por WhatsApp"><span class="mz-chave__trilho"></span></span></label></div></div><div class="w360"><div class="mz-campo-bloco"><label class="mz-bloco mz-bloco--linha"><span class="mz-bloco__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="mz-bloco__meio"><span class="mz-bloco__rotulo">aviso</span><span class="mz-bloco__valor">Avisar o titular por WhatsApp</span></span><span class="mz-chave"><input type="checkbox" aria-label="Avisar o titular por WhatsApp"><span class="mz-chave__trilho"></span></span></label></div></div></div></div>
+<div class="sep"></div>
+<div class="fila"><div class="col"><label class="mz-chave"><input type="checkbox"><span class="mz-chave__trilho"></span>Avisar o titular por WhatsApp</label><span class="leg">desligada</span></div><div class="col"><label class="mz-chave"><input type="checkbox" checked><span class="mz-chave__trilho"></span>Avisar o titular por WhatsApp</label><span class="leg">ligada</span></div><div class="col"><label class="mz-chave mz-chave--desabilitada"><input type="checkbox" disabled><span class="mz-chave__trilho"></span>Avisar por e-mail</label><span class="leg">desabilitada</span></div></div>
+</div>
+</body>
+</html>

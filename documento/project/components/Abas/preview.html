@@ -1,0 +1,22 @@
+<!-- @dsCard group="Navegação" height=130 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:wght@400;600;700;900&display=swap">
+<style>
+  body { margin: 0; background: var(--mz-papel); }
+  .pv { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .leg { font: 500 13px/16px "Source Code Pro", ui-monospace, monospace; color: #505050; }
+  .w240 { width: 240px; } .w280 { width: 280px; } .w220 { width: 220px; }
+  
+</style>
+</head>
+<body>
+<div class="mz pv">
+<div class="mz-abas" role="tablist" aria-label="Período"><button type="button" role="tab" aria-selected="true" class="mz-aba is-atual">Hoje<span class="mz-filtro__conta">7</span></button><button type="button" role="tab" aria-selected="false" class="mz-aba">Amanhã<span class="mz-filtro__conta">12</span></button><button type="button" role="tab" aria-selected="false" class="mz-aba">Esta semana<span class="mz-filtro__conta">48</span></button><button type="button" role="tab" aria-selected="false" class="mz-aba">Canceladas<span class="mz-filtro__conta">3</span></button></div>
+</div>
+</body>
+</html>

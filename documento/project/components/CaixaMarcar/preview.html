@@ -1,0 +1,22 @@
+<!-- @dsCard group="Entrada" height=150 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:wght@400;600;700;900&display=swap">
+<style>
+  body { margin: 0; background: var(--mz-papel); }
+  .pv { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .leg { font: 500 13px/16px "Source Code Pro", ui-monospace, monospace; color: #505050; }
+  .w240 { width: 240px; } .w280 { width: 280px; } .w220 { width: 220px; }
+  
+</style>
+</head>
+<body>
+<div class="mz pv">
+<div class="fila"><div class="col"><label class="mz-marcar "><input type="checkbox"><span class="mz-marcar__caixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Tem criança na mesa</label><span class="leg">desmarcada</span></div><div class="col"><label class="mz-marcar "><input type="checkbox" checked><span class="mz-marcar__caixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Tem criança na mesa</label><span class="leg">marcada</span></div><div class="col"><label class="mz-marcar is-parte"><input type="checkbox"><span class="mz-marcar__caixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Todas as unidades</label><span class="leg">parte marcada</span></div><div class="col"><label class="mz-marcar mz-marcar--desabilitada"><input type="checkbox" disabled><span class="mz-marcar__caixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Mesa na área externa</label><span class="leg">desabilitada</span></div></div>
+</div>
+</body>
+</html>

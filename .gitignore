@@ -1,0 +1,5 @@
+node_modules/
+exemplos/dist/
+prints/
+documento/ver/
+*.log

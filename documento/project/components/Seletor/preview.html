@@ -1,0 +1,24 @@
+<!-- @dsCard group="Entrada" height=452 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:wght@400;600;700;900&display=swap">
+<style>
+  body { margin: 0; background: var(--mz-papel); }
+  .pv { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .leg { font: 500 13px/16px "Source Code Pro", ui-monospace, monospace; color: #505050; }
+  .w240 { width: 240px; } .w280 { width: 280px; } .w220 { width: 220px; }
+  .w300 { width: 300px; } .w360 { width: 360px; } .sep { height: 1px; background: var(--mz-linha); }
+</style>
+</head>
+<body>
+<div class="mz pv">
+<div class="col" style="align-items:stretch"><span class="leg">em bloco, para formulário: até 3 opções ficam à vista, 4 ou mais abrem a lista</span><div class="fila"><div class="w360"><div class="mz-campo-bloco"><div class="mz-bloco "><span class="mz-bloco__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><span class="mz-bloco__meio"><span class="mz-bloco__rotulo">unidade</span></span><span class="mz-filtro" role="radiogroup" aria-label="Unidade"><button type="button" role="radio" aria-checked="true" class="mz-filtro__item">Centro</button><button type="button" role="radio" aria-checked="false" class="mz-filtro__item">Lago</button><button type="button" role="radio" aria-checked="false" class="mz-filtro__item">Asa Norte</button></span></div></div></div><div class="w300"><div class="mz-campo-bloco"><button type="button" class="mz-bloco "><span class="mz-bloco__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><span class="mz-bloco__meio"><span class="mz-bloco__rotulo">unidade</span><span class="mz-bloco__valor">Asa Norte</span></span><span class="mz-bloco__seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div></div></div></div>
+<div class="sep"></div>
+<div class="col" style="align-items:stretch"><span class="leg">compacto, para barra de ferramentas</span><div class="fila"><div class="w220"><div class="mz-campo"><span class="mz-campo__rotulo">Unidade</span><button type="button" class="mz-seletor__botao " aria-haspopup="listbox">Todas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div class="w220"><div class="mz-campo"><span class="mz-campo__rotulo">Unidade</span><button type="button" class="mz-seletor__botao is-aberto is-foco" aria-haspopup="listbox">Todas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="mz-lista" role="listbox" aria-label="Unidade"><li class="mz-item is-escolhido" role="option" aria-selected="true">Todas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></li><li class="mz-item" role="option">Centro<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></li><li class="mz-item is-hover" role="option">Lago<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></li><li class="mz-item" role="option">Asa Norte<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></li></ul></div></div></div></div>
+</div>
+</body>
+</html>

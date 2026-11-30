@@ -1,0 +1,55 @@
+/* Estilo só da página de exemplos e da tela de prova: posição e respiro. A cara vem do Marco Zero UI. */
+html, body { margin: 0; background: var(--nevoa); }
+body { font-family: var(--font-sans); color: var(--tinta); }
+
+/* tela de prova */
+.tela { min-height: 100dvh; }
+.tela--dentro { border-radius: var(--raio-g); overflow: hidden; }
+.tela--solta { min-height: 0; padding-bottom: 8px; }
+.tela--solta .tela-criar { position: static; padding: 0; background: none; }
+.tela-miolo { max-width: 1180px; margin: 0 auto; padding: 32px; }
+.tela-cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 24px; }
+.tela-resumo { margin: 8px 0 0; color: var(--tinta-suave); }
+.tela-barra { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.tela-busca { width: 280px; }
+.tela-unidade { width: 220px; }
+.tela-filtro { margin-left: auto; max-width: 100%; overflow-x: auto; }
+@media (max-width: 720px) {
+  .tela-miolo { padding: 20px 16px 104px; }
+  .tela-cabeca { margin-bottom: 16px; }
+  .tela-busca, .tela-unidade { width: 100%; }
+  .tela-filtro { margin-left: 0; width: 100%; }
+  /* a ação principal desce para a base, ao alcance do polegar, e fica fixa */
+  .tela-criar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--nevoa) 72%, transparent); }
+  .tela-criar .mz-botao { width: 100%; }
+  .mz-avisos { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* página de exemplos */
+.gal { max-width: 1180px; margin: 0 auto; padding: 0 32px 96px; }
+.gal-topo { position: sticky; top: 0; z-index: 30; }
+.gal-abre { padding: 48px 0 24px; display: flex; flex-direction: column; gap: 12px; }
+.gal-abre p { margin: 0; max-width: 62ch; font-size: 18px; line-height: 28px; color: var(--tinta-suave); }
+.gal-controle { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 14px 16px; background: var(--papel); border-radius: var(--raio-g); }
+.gal-cores { display: flex; align-items: center; gap: 8px; }
+.gal-cor { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 2px solid var(--papel); box-shadow: 0 0 0 1px var(--borda-campo); cursor: pointer; transition: transform 130ms cubic-bezier(0, 0, 0.4, 1); }
+.gal-cor:hover { transform: scale(1.1); }
+.gal-cor[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--tinta); }
+.gal-cor:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+.gal-secao { padding-top: 56px; }
+.gal-secao > h2 { margin: 0 0 4px; }
+.gal-secao > p { margin: 0 0 20px; color: var(--tinta-suave); }
+.gal-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.gal-peca { display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--papel); border-radius: var(--raio-g); min-width: 0; }
+.gal-peca--larga { grid-column: 1 / -1; }
+.gal-peca--mesa { background: transparent; padding: 0; }
+.gal-peca > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.gal-peca > header h3 { margin: 0; font: 700 18px/24px var(--font-sans); }
+.gal-fila { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.gal-coluna { display: flex; flex-direction: column; gap: 12px; }
+.gal-prova { margin-top: 20px; }
+@media (max-width: 720px) {
+  .gal { padding: 0 16px 96px; }
+  .gal-grade { grid-template-columns: 1fr; }
+  .mz-topo__links { display: none; }
+}
