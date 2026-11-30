@@ -151,12 +151,14 @@ export function Campo({ rotulo, icone, ajuda, erro, obrigatorio, forma = 'bloco'
 /* ───────── Busca ───────── */
 export interface BuscaProps extends Omit<SearchFieldProps, 'className' | 'children'> {
   rotulo: string;
+  /** Esconde o rótulo de quem enxerga, quando o lugar já diz o que a busca procura. */
+  rotuloEscondido?: boolean;
   dica?: string;
 }
-export function Busca({ rotulo, dica, ...resto }: BuscaProps) {
+export function Busca({ rotulo, rotuloEscondido, dica, ...resto }: BuscaProps) {
   return (
     <SearchField {...resto} className="mz-campo">
-      <Label className="mz-campo__rotulo">{rotulo}</Label>
+      <Label className={rotuloEscondido ? 'mz-so-leitor' : 'mz-campo__rotulo'}>{rotulo}</Label>
       <span className="mz-campo__caixa" onPointerDown={focarDentro}>
         <IconeLupa />
         <Input className="mz-campo__entrada" placeholder={dica} />
@@ -230,10 +232,12 @@ export interface SeletorProps extends Moldura {
   valor: string | null;
   aoMudar: (id: string) => void;
   forma?: 'bloco' | 'compacto';
+  /** Só na forma compacta: esconde o rótulo de quem enxerga. */
+  rotuloEscondido?: boolean;
   dica?: string;
   desabilitado?: boolean;
 }
-export function Seletor({ rotulo, icone, ajuda, erro, opcoes, valor, aoMudar, forma = 'bloco', dica = 'Escolha', desabilitado }: SeletorProps) {
+export function Seletor({ rotulo, icone, ajuda, erro, opcoes, valor, aoMudar, forma = 'bloco', rotuloEscondido, dica = 'Escolha', desabilitado }: SeletorProps) {
   const lista = (
     <Popover className="mz mz-flutua" offset={6}>
       <ListBox className="mz-lista" items={opcoes}>
@@ -250,7 +254,7 @@ export function Seletor({ rotulo, icone, ajuda, erro, opcoes, valor, aoMudar, fo
   if (forma === 'compacto')
     return (
       <Select {...comum} className="mz-campo">
-        <Label className="mz-campo__rotulo">{rotulo}</Label>
+        <Label className={rotuloEscondido ? 'mz-so-leitor' : 'mz-campo__rotulo'}>{rotulo}</Label>
         <Button className="mz-seletor__botao">
           <SelectValue>{({ selectedText, isPlaceholder }) => (isPlaceholder ? dica : selectedText)}</SelectValue>
           <IconeSeta />

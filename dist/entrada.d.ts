@@ -33,9 +33,11 @@ export interface CampoProps extends Omit<TextFieldProps, 'className' | 'children
 export declare function Campo({ rotulo, icone, ajuda, erro, obrigatorio, forma, dica, ...resto }: CampoProps): import("react").JSX.Element;
 export interface BuscaProps extends Omit<SearchFieldProps, 'className' | 'children'> {
     rotulo: string;
+    /** Esconde o rótulo de quem enxerga, quando o lugar já diz o que a busca procura. */
+    rotuloEscondido?: boolean;
     dica?: string;
 }
-export declare function Busca({ rotulo, dica, ...resto }: BuscaProps): import("react").JSX.Element;
+export declare function Busca({ rotulo, rotuloEscondido, dica, ...resto }: BuscaProps): import("react").JSX.Element;
 export interface AreaTextoProps extends Omit<TextFieldProps, 'className' | 'children' | 'isInvalid' | 'isRequired'>, Moldura {
     dica?: string;
     /** Limite de caracteres. Mostra o contador à direita da ajuda. */
@@ -56,10 +58,12 @@ export interface SeletorProps extends Moldura {
     valor: string | null;
     aoMudar: (id: string) => void;
     forma?: 'bloco' | 'compacto';
+    /** Só na forma compacta: esconde o rótulo de quem enxerga. */
+    rotuloEscondido?: boolean;
     dica?: string;
     desabilitado?: boolean;
 }
-export declare function Seletor({ rotulo, icone, ajuda, erro, opcoes, valor, aoMudar, forma, dica, desabilitado }: SeletorProps): import("react").JSX.Element;
+export declare function Seletor({ rotulo, icone, ajuda, erro, opcoes, valor, aoMudar, forma, rotuloEscondido, dica, desabilitado }: SeletorProps): import("react").JSX.Element;
 export interface OpcaoFiltro extends Opcao {
     /** Quantos itens caem nessa opção. Vai na letra de máquina. */
     conta?: number;

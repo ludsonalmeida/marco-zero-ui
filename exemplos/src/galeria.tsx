@@ -6,6 +6,7 @@ import 'marco-zero-ui/estilo.css';
 import './exemplos.css';
 import {
   Abas,
+  Alerta,
   AreaTexto,
   ArquivoEnviado,
   Avisos,
@@ -13,16 +14,20 @@ import {
   BarraTopo,
   BarrasMeta,
   Botao,
+  BotaoLink,
   Busca,
   CaixaMarcar,
   Campo,
   CampoData,
+  CampoDataHora,
+  CampoPeriodo,
   CampoNumero,
   Cartao,
   Cartoes,
   Chave,
   Comando,
   DataDoCalendario,
+  DataHoraDoCalendario,
   Dica,
   EnvioArquivo,
   EsqueletoTabela,
@@ -36,6 +41,7 @@ import {
   Opcoes,
   Paginacao,
   Progresso,
+  Recolhivel,
   Selo,
   Seletor,
   Vazio,
@@ -96,6 +102,8 @@ function Galeria() {
   const [area, setArea] = useState('reservas');
   const [janela, setJanela] = useState(false);
   const [carregando, setCarregando] = useState(false);
+  const [periodo, setPeriodo] = useState<{ inicio: InstanceType<typeof DataDoCalendario>; fim: InstanceType<typeof DataDoCalendario> } | null>({ inicio: new DataDoCalendario(2026, 11, 23), fim: new DataDoCalendario(2026, 11, 29) });
+  const [aula, setAula] = useState<InstanceType<typeof DataHoraDoCalendario> | null>(new DataHoraDoCalendario(2026, 12, 5, 10, 0));
 
   const trocarCor = (c: string) => {
     setCor(c);
@@ -345,6 +353,37 @@ function Galeria() {
                   <Botao soIcone icone={<Send />}>Reenviar o aviso</Botao>
                 </Dica>
                 <span className="mz-apoio">Pare o mouse em cima ou chegue com a tecla Tab.</span>
+              </div>
+            </Peca>
+          </div>
+        </section>
+        <section className="gal-secao" id="painel">
+          <h2 className="mz-titulo-secao">Do painel</h2>
+          <p>As cinco peças que o primeiro produto real pediu.</p>
+          <div className="gal-grade">
+            <Peca nome="Período e data com hora">
+              <div className="gal-coluna">
+                <CampoPeriodo rotulo="Período" valor={periodo} aoMudar={setPeriodo} maximo={new DataDoCalendario(2026, 11, 30)} />
+                <CampoDataHora rotulo="dia e hora da aula" valor={aula} aoMudar={setAula} obrigatorio ajuda="Horário de Brasília." />
+              </div>
+            </Peca>
+            <Peca nome="Alerta em linha">
+              <div className="gal-coluna">
+                <Alerta tom="atencao" titulo="Conserte primeiro: taxa de clique, 0,6%">O anúncio não está parando o dedo. Troque os 3 primeiros segundos.</Alerta>
+                <Alerta tom="perigo" titulo="Números da Meta indisponíveis">Inscritos e Ideias seguem funcionando.</Alerta>
+                <Alerta tom="positivo" titulo="Tudo dentro da meta">Nada para mudar agora.</Alerta>
+              </div>
+            </Peca>
+            <Peca nome="Recolhível e botão que é link">
+              <div className="gal-coluna">
+                <div className="mz-mesa" style={{ padding: 12, borderRadius: 12 }}>
+                  <Recolhivel titulo="Todos os números, em tabela">
+                    <p className="mz-apoio">A tabela fica por último e recolhida. O painel abre com o gráfico.</p>
+                  </Recolhivel>
+                </div>
+                <div className="gal-fila">
+                  <BotaoLink href="#painel">Baixar planilha</BotaoLink>
+                </div>
               </div>
             </Peca>
           </div>
