@@ -132,6 +132,12 @@ npm install "CAMINHO_DA_SKILL/assets/marco-zero-ui/marco-zero-ui-0.1.0.tgz" luci
 
 A pasta da skill costuma ser \`~/.claude/skills/marco-zero\`. No Windows, escreva o caminho inteiro, como \`C:/Users/SEU_USUARIO/.claude/skills/marco-zero\`.
 
+Quem recebeu só o link do GitHub instala direto dele, sem a skill:
+
+\`\`\`bash
+npm install github:ludsonalmeida/marco-zero-ui lucide-react
+\`\`\`
+
 Na entrada do projeto:
 
 \`\`\`tsx
