@@ -17,6 +17,44 @@ A tela nunca parece banco: nada de verde chapado com amarelo, cartão muito arre
 
 O resto é a estrutura do Marco Zero e fica igual em todo produto: `tinta`, `papel`, `nevoa`, `lima`, `azul`, as duas letras, os cantos e o movimento.
 
+## A tela guia o olho
+
+Quem abre a tela não lê: bate o olho. A hierarquia vem de cor, forma e tamanho, e o texto entra por último. Se a pessoa precisa ler tudo para achar o que importa, a tela falhou.
+
+**Três níveis, sempre diferentes entre si**
+- **O que decide:** o número ou a frase da decisão. Peso 900, em `tinta`.
+- **O nome:** o rótulo, com até três palavras. Peso 600, em `tinta-suave`.
+- **O apoio:** uma frase, com no máximo duas linhas. Em `tinta-fraca`, só sobre `papel`.
+
+**A cor diz o assunto antes da leitura**
+- Cada bloco de informação tem uma âncora: um ícone num quadrado de 34 px.
+- O quadrado muda de cor pelo assunto: pessoas em `azul-claro`, atividade em `destaque-claro`, dinheiro em `tinta`, resultado em `destaque`, tempo em `nevoa-forte`.
+- O mesmo assunto tem a mesma cor em todas as telas do produto.
+- Estado é outra conversa e usa o selo: positivo, atenção em laranja, perigo em vermelho.
+
+**Cada tipo de dado tem a sua forma**
+- Estado de um item: Selo.
+- Número que resume a tela: Cartão de número.
+- Quantidade contra uma meta: Barras contra a meta ou Progresso.
+- Sequência de passos: Etapas.
+- Vários itens com os mesmos campos: Tabela.
+- Algo que vale para a área inteira: Alerta em linha.
+- Texto corrido é a última escolha, nunca a primeira.
+
+**Pouco texto é regra**
+- Num bloco de informação cabem um rótulo, um valor e uma frase de apoio. Nada além disso.
+- O que der para mostrar com selo, barra, ícone ou número não vira frase.
+- Explicação longa vai para a Dica ou para um Recolhível.
+- Título de seção tem uma linha. Parágrafo de apoio tem até duas frases.
+
+**O que está vazio recua**
+- Número sem dado fica cinza, menor e com o quadrado apagado, para o que tem valor saltar.
+- Numa faixa de números, todos têm o mesmo tamanho, começam na mesma linha e nenhum passa da coluna.
+
+**Áreas diferentes têm fundos diferentes**
+- A página é `nevoa`, o que se lê mora em `papel`, e a faixa da decisão pode ser pintada pelo estado.
+- Uma tela toda branca, só com texto preto, não tem hierarquia.
+
 ## Cor
 
 - Fundo sempre claro: `papel` para onde o texto mora e `nevoa` para a página, com a grade de pontos da mesa de criação.

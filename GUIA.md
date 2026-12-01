@@ -37,6 +37,17 @@ No `index.html`, as duas letras:
 
 A raiz da tela leva a classe `mz`. O fundo da página leva `mz mz-mesa`. Os ícones das telas vêm do `lucide-react`.
 
+## A regra principal: a tela guia o olho
+
+Quem abre a tela não lê, bate o olho. Antes de entregar qualquer tela, confira os seis pontos. Se um falhar, a tela não está pronta.
+
+1. **Três níveis diferentes entre si.** O que decide (número ou frase da decisão) em peso 900 e `tinta`. O rótulo, com até três palavras, em peso 600 e `tinta-suave`. O apoio, uma frase de até duas linhas, em `tinta-fraca`.
+2. **Âncora visual em todo bloco de informação.** Um ícone no quadrado colorido (`IconeDeAssunto`, ou as props `icone` e `assunto` do `Cartao`). A cor do quadrado diz o assunto: `pessoas` azul, `atividade` verde claro, `dinheiro` tinta, `resultado` na cor de destaque (um por faixa), `tempo` cinza. O mesmo assunto tem a mesma cor em todas as telas.
+3. **A forma certa para cada dado.** Estado vira `Selo`. Número-resumo vira `Cartao`. Quantidade contra meta vira `BarrasMeta` ou `Progresso`. Sequência vira `Etapas`. Itens com os mesmos campos viram `Tabela`. Aviso da área inteira vira `Alerta`. Texto corrido é a última escolha.
+4. **Pouco texto.** Num bloco cabem um rótulo, um valor e uma frase de apoio. O que der para mostrar com selo, barra, ícone ou número não vira frase. Explicação longa vai para a `Dica` ou para um `Recolhivel`. Título de seção tem uma linha.
+5. **O que está vazio recua.** Número sem dado usa `semDado`: fica cinza e menor, para o que tem valor saltar.
+6. **Áreas com fundos diferentes.** Página em `mz-mesa`, conteúdo em cartão de `papel`, faixa da decisão pintada pelo estado. Tela toda branca com texto preto não tem hierarquia.
+
 ## Regras que valem para toda tela
 
 - Um botão `criar` por tela e um título com ponto final (`<h1 className="mz-titulo-tela">`).
@@ -422,14 +433,23 @@ Estado vazio explica por que não há nada na área e oferece o próximo passo.
 
 ```tsx
 <Cartoes>
-  <Cartao rotulo="reservas de hoje" numero="6" nota="2 a mais que na segunda passada" />
-  <Cartao rotulo="pessoas esperadas" numero="32" nota="maior mesa: 10 pessoas" tom="destaque" />
+  <Cartao rotulo="reservas de hoje" numero="6" nota="2 a mais que na segunda passada" icone={<Calendar />} assunto="resultado" />
+  <Cartao rotulo="pessoas esperadas" numero="32" nota="maior mesa: 10 pessoas" icone={<Users />} assunto="pessoas" />
+  <Cartao rotulo="gasto com avisos" numero="R$ 12,60" nota="28 avisos por WhatsApp" icone={<Send />} assunto="dinheiro" />
+  <Cartao rotulo="avaliações" numero="sem dado" nota="a pesquisa sai depois das 22h" icone={<FileText />} semDado />
 </Cartoes>
 ```
 
 Cartão de número mostra um número que resume a tela, com o contexto embaixo.
 
-**Você entrega:** o rótulo, o número, a unidade e uma frase que diz se isso é bom ou ruim.
+**Você entrega:** o rótulo, o número, a unidade, uma frase que diz se isso é bom ou ruim, o ícone e o assunto.
+
+**Assuntos, pela cor do quadrado do ícone**
+- `pessoas`: gente que entra, segue, se inscreve. Azul.
+- `atividade`: o que as pessoas fizeram, como assistir e clicar. Verde claro.
+- `dinheiro`: gasto, custo, verba. Tinta.
+- `resultado`: o número que a tela existe para mostrar. Um por faixa, na cor de destaque.
+- `tempo`: data, prazo e o que é neutro. Cinza.
 
 **Regras**
 - O número vai grande, em peso 900. O rótulo vai na letra de máquina.
@@ -437,7 +457,10 @@ Cartão de número mostra um número que resume a tela, com o contexto embaixo.
 - Número que é soma de partes mostra as partes: "30 pessoas: 25 adultos e 5 crianças".
 - O número anima do valor antigo para o novo.
 - Nunca use número de enfeite. Cada cartão responde uma pergunta de quem abre a tela.
-- Numa faixa de cartões, todos os números têm o mesmo tamanho e começam na mesma linha, com rótulo de uma ou de duas linhas.
+- Todo cartão tem o ícone no quadrado. É ele que guia o olho antes da leitura.
+- Sem dado: use `semDado`. O número fica cinza e menor, e o quadrado apaga.
+- O rótulo tem até três palavras e a frase de apoio até duas linhas.
+- Numa faixa de cartões, todos os números têm o mesmo tamanho e começam na mesma linha. O rótulo cabe em uma linha.
 - O número nunca passa da largura do cartão: ele encolhe junto com ela.
 
 ## BarrasMeta
@@ -949,6 +972,44 @@ A tela nunca parece banco: nada de verde chapado com amarelo, cartão muito arre
 - **O símbolo**, no topo da tela.
 
 O resto é a estrutura do Marco Zero e fica igual em todo produto: `tinta`, `papel`, `nevoa`, `lima`, `azul`, as duas letras, os cantos e o movimento.
+
+## A tela guia o olho
+
+Quem abre a tela não lê: bate o olho. A hierarquia vem de cor, forma e tamanho, e o texto entra por último. Se a pessoa precisa ler tudo para achar o que importa, a tela falhou.
+
+**Três níveis, sempre diferentes entre si**
+- **O que decide:** o número ou a frase da decisão. Peso 900, em `tinta`.
+- **O nome:** o rótulo, com até três palavras. Peso 600, em `tinta-suave`.
+- **O apoio:** uma frase, com no máximo duas linhas. Em `tinta-fraca`, só sobre `papel`.
+
+**A cor diz o assunto antes da leitura**
+- Cada bloco de informação tem uma âncora: um ícone num quadrado de 34 px.
+- O quadrado muda de cor pelo assunto: pessoas em `azul-claro`, atividade em `destaque-claro`, dinheiro em `tinta`, resultado em `destaque`, tempo em `nevoa-forte`.
+- O mesmo assunto tem a mesma cor em todas as telas do produto.
+- Estado é outra conversa e usa o selo: positivo, atenção em laranja, perigo em vermelho.
+
+**Cada tipo de dado tem a sua forma**
+- Estado de um item: Selo.
+- Número que resume a tela: Cartão de número.
+- Quantidade contra uma meta: Barras contra a meta ou Progresso.
+- Sequência de passos: Etapas.
+- Vários itens com os mesmos campos: Tabela.
+- Algo que vale para a área inteira: Alerta em linha.
+- Texto corrido é a última escolha, nunca a primeira.
+
+**Pouco texto é regra**
+- Num bloco de informação cabem um rótulo, um valor e uma frase de apoio. Nada além disso.
+- O que der para mostrar com selo, barra, ícone ou número não vira frase.
+- Explicação longa vai para a Dica ou para um Recolhível.
+- Título de seção tem uma linha. Parágrafo de apoio tem até duas frases.
+
+**O que está vazio recua**
+- Número sem dado fica cinza, menor e com o quadrado apagado, para o que tem valor saltar.
+- Numa faixa de números, todos têm o mesmo tamanho, começam na mesma linha e nenhum passa da coluna.
+
+**Áreas diferentes têm fundos diferentes**
+- A página é `nevoa`, o que se lê mora em `papel`, e a faixa da decisão pode ser pintada pelo estado.
+- Uma tela toda branca, só com texto preto, não tem hierarquia.
 
 ## Cor
 

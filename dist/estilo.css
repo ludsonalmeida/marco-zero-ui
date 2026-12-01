@@ -458,7 +458,7 @@ button.mz-bloco, .mz-bloco--linha { cursor: pointer; }
 .mz-cartao__rotulo { font: 500 13px/16px var(--mz-mono); color: var(--mz-suave); }
 /* blocagem dos números: o número acompanha a largura do cartão e nunca passa dela; o rótulo reserva duas linhas para os números de uma faixa começarem juntos */
 .mz-cartao { container-type: inline-size; }
-.mz-cartao__rotulo { display: flex; align-items: flex-end; min-height: 32px; }
+.mz-cartao__rotulo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mz-cartao__numero { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; font: 900 clamp(26px, 20cqw, 44px)/1.1 var(--mz-sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .mz-cartao__numero small { font: 600 16px/24px var(--mz-sans); letter-spacing: 0; color: var(--mz-suave); }
 .mz-cartao__nota { font: 400 14px/20px var(--mz-sans); color: var(--mz-suave); }
@@ -569,6 +569,21 @@ button.mz-bloco, .mz-bloco--linha { cursor: pointer; }
 .mz-periodo__botao svg { width: 16px; height: 16px; }
 .mz-dia--faixa:is([data-selected], .is-na-faixa) { background: var(--mz-azul-claro); color: var(--mz-tinta); border-color: transparent; border-radius: 0; }
 .mz-dia--faixa:is([data-selection-start], [data-selection-end], .is-ponta) { background: var(--mz-tinta); color: var(--mz-papel); border-radius: var(--mz-raio-p); }
+
+/* ── Assunto ── a cor diz do que o bloco fala, antes de a pessoa ler */
+.mz-assunto { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--mz-raio-p); background: var(--mz-nevoa-forte); color: var(--mz-suave); }
+.mz-assunto svg { width: 18px; height: 18px; }
+.mz-assunto--pessoas { background: var(--mz-azul-claro); color: var(--mz-azul-forte); }
+.mz-assunto--atividade { background: var(--mz-destaque-claro); color: var(--mz-destaque-forte); }
+.mz-assunto--dinheiro { background: var(--mz-tinta); color: var(--mz-papel); }
+.mz-assunto--resultado { background: var(--mz-destaque); color: var(--mz-sobre-destaque); }
+.mz-assunto--tempo { background: var(--mz-nevoa-forte); color: var(--mz-suave); }
+.mz-cartao .mz-assunto { margin-bottom: 8px; }
+.mz-cartao__nota { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* sem dado recua, para o que tem valor saltar */
+.mz-cartao--vazio .mz-cartao__numero { font: 600 clamp(16px, 11cqw, 20px)/34px var(--mz-sans); letter-spacing: 0; color: var(--mz-fraca); }
+.mz-cartao--vazio .mz-assunto { background: var(--mz-nevoa); color: var(--mz-fraca); box-shadow: inset 0 0 0 1px var(--mz-linha); }
+.mz-cartao--tinta .mz-assunto { background: rgba(255, 255, 255, 0.16); color: var(--mz-papel); }
 
 /* celular: todo controle com pelo menos 44 px de toque */
 @media (pointer: coarse) {

@@ -42,6 +42,13 @@ export interface TabelaProps<L> {
     novas?: ReadonlySet<string>;
 }
 export declare function Tabela<L>({ rotulo, colunas, linhas, idDe, tomDe, vazio, novas }: TabelaProps<L>): import("react").JSX.Element;
+/** pessoas: quem entra ou segue. atividade: o que fizeram. dinheiro: gasto e custo. resultado: o número que a tela existe para mostrar. tempo: data e o que é neutro. */
+export type Assunto = 'pessoas' | 'atividade' | 'dinheiro' | 'resultado' | 'tempo';
+/** O quadrado colorido com o ícone: a âncora que diz do que o bloco fala antes de a pessoa ler. */
+export declare function IconeDeAssunto({ assunto, children }: {
+    assunto?: Assunto;
+    children: ReactNode;
+}): import("react").JSX.Element;
 export interface CartaoProps {
     rotulo: string;
     numero: ReactNode;
@@ -50,8 +57,14 @@ export interface CartaoProps {
     nota?: ReactNode;
     /** Um cartão por linha pode ser pintado para dar ênfase. */
     tom?: 'papel' | 'destaque' | 'tinta';
+    /** O ícone que guia o olho antes da leitura. Todo cartão tem. */
+    icone?: ReactNode;
+    /** Do que o número fala. Dá a cor do quadrado do ícone. */
+    assunto?: Assunto;
+    /** Sem dado: o número fica cinza e menor e o quadrado apaga, para o que tem valor saltar. */
+    semDado?: boolean;
 }
-export declare function Cartao({ rotulo, numero, unidade, nota, tom }: CartaoProps): import("react").JSX.Element;
+export declare function Cartao({ rotulo, numero, unidade, nota, tom, icone, assunto, semDado }: CartaoProps): import("react").JSX.Element;
 export declare function Cartoes({ children }: {
     children: ReactNode;
 }): import("react").JSX.Element;

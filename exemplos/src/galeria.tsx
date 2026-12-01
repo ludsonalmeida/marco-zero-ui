@@ -259,9 +259,11 @@ function Galeria() {
           <div className="gal-grade">
             <section className="gal-peca gal-peca--larga gal-peca--mesa">
               <Cartoes>
-                <Cartao rotulo="reservas de hoje" numero="6" nota="2 a mais que na segunda passada" />
-                <Cartao rotulo="pessoas esperadas" numero="32" nota="maior mesa: 10 pessoas" tom="destaque" />
-                <Cartao rotulo="já chegaram" numero="2" unidade="de 6" nota="próxima às 19h30" tom="tinta" />
+                <Cartao rotulo="reservas de hoje" numero="6" nota="2 a mais que na segunda passada" icone={<Calendar />} assunto="resultado" />
+                <Cartao rotulo="pessoas esperadas" numero="32" nota="maior mesa: 10 pessoas" icone={<Users />} assunto="pessoas" />
+                <Cartao rotulo="já chegaram" numero="2" unidade="de 6" nota="próxima às 19h30" icone={<User />} assunto="atividade" />
+                <Cartao rotulo="gasto com avisos" numero="R$ 12,60" nota="28 avisos por WhatsApp" icone={<Send />} assunto="dinheiro" />
+                <Cartao rotulo="avaliações" numero="sem dado" nota="a pesquisa sai depois das 22h" icone={<FileText />} semDado />
               </Cartoes>
             </section>
             <Peca nome="Barras contra a meta" larga>

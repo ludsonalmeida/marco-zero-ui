@@ -62,8 +62,10 @@ const PECAS = [
   ['Selo', 'Selo', 'Dados', `<Selo>aguardando</Selo> <Selo tom="positivo">chegou</Selo> <Selo tom="perigo">cancelada</Selo> <Selo tom="atencao">atrasada</Selo> <Selo tom="info">criada hoje</Selo>`],
   ['Vazio', 'Vazio', 'Dados', `<Vazio titulo="Nenhuma reserva com esse filtro" acao={<Botao onPress={limpar}>Limpar filtros</Botao>}>A busca não achou ninguém.</Vazio>`],
   ['Cartao e Cartoes', 'Cartao', 'Dados', `<Cartoes>
-  <Cartao rotulo="reservas de hoje" numero="6" nota="2 a mais que na segunda passada" />
-  <Cartao rotulo="pessoas esperadas" numero="32" nota="maior mesa: 10 pessoas" tom="destaque" />
+  <Cartao rotulo="reservas de hoje" numero="6" nota="2 a mais que na segunda passada" icone={<Calendar />} assunto="resultado" />
+  <Cartao rotulo="pessoas esperadas" numero="32" nota="maior mesa: 10 pessoas" icone={<Users />} assunto="pessoas" />
+  <Cartao rotulo="gasto com avisos" numero="R$ 12,60" nota="28 avisos por WhatsApp" icone={<Send />} assunto="dinheiro" />
+  <Cartao rotulo="avaliações" numero="sem dado" nota="a pesquisa sai depois das 22h" icone={<FileText />} semDado />
 </Cartoes>`],
   ['BarrasMeta', 'Grafico', 'Dados', `<BarrasMeta pergunta="Em que dias a casa bateu a meta de 40 reservas?" apoio="Semana de 23 a 29/11." meta={40}
   barras={[{ rotulo: 'seg', valor: 22 }, { rotulo: 'ter', valor: 28 }]} />
@@ -154,6 +156,17 @@ No \`index.html\`, as duas letras:
 \`\`\`
 
 A raiz da tela leva a classe \`mz\`. O fundo da página leva \`mz mz-mesa\`. Os ícones das telas vêm do \`lucide-react\`.
+
+## A regra principal: a tela guia o olho
+
+Quem abre a tela não lê, bate o olho. Antes de entregar qualquer tela, confira os seis pontos. Se um falhar, a tela não está pronta.
+
+1. **Três níveis diferentes entre si.** O que decide (número ou frase da decisão) em peso 900 e \`tinta\`. O rótulo, com até três palavras, em peso 600 e \`tinta-suave\`. O apoio, uma frase de até duas linhas, em \`tinta-fraca\`.
+2. **Âncora visual em todo bloco de informação.** Um ícone no quadrado colorido (\`IconeDeAssunto\`, ou as props \`icone\` e \`assunto\` do \`Cartao\`). A cor do quadrado diz o assunto: \`pessoas\` azul, \`atividade\` verde claro, \`dinheiro\` tinta, \`resultado\` na cor de destaque (um por faixa), \`tempo\` cinza. O mesmo assunto tem a mesma cor em todas as telas.
+3. **A forma certa para cada dado.** Estado vira \`Selo\`. Número-resumo vira \`Cartao\`. Quantidade contra meta vira \`BarrasMeta\` ou \`Progresso\`. Sequência vira \`Etapas\`. Itens com os mesmos campos viram \`Tabela\`. Aviso da área inteira vira \`Alerta\`. Texto corrido é a última escolha.
+4. **Pouco texto.** Num bloco cabem um rótulo, um valor e uma frase de apoio. O que der para mostrar com selo, barra, ícone ou número não vira frase. Explicação longa vai para a \`Dica\` ou para um \`Recolhivel\`. Título de seção tem uma linha.
+5. **O que está vazio recua.** Número sem dado usa \`semDado\`: fica cinza e menor, para o que tem valor saltar.
+6. **Áreas com fundos diferentes.** Página em \`mz-mesa\`, conteúdo em cartão de \`papel\`, faixa da decisão pintada pelo estado. Tela toda branca com texto preto não tem hierarquia.
 
 ## Regras que valem para toda tela
 

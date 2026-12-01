@@ -106,6 +106,18 @@ export function Tabela<L>({ rotulo, colunas, linhas, idDe, tomDe, vazio, novas }
   );
 }
 
+/* ───────── Assunto ───────── */
+/** pessoas: quem entra ou segue. atividade: o que fizeram. dinheiro: gasto e custo. resultado: o número que a tela existe para mostrar. tempo: data e o que é neutro. */
+export type Assunto = 'pessoas' | 'atividade' | 'dinheiro' | 'resultado' | 'tempo';
+/** O quadrado colorido com o ícone: a âncora que diz do que o bloco fala antes de a pessoa ler. */
+export function IconeDeAssunto({ assunto = 'tempo', children }: { assunto?: Assunto; children: ReactNode }) {
+  return (
+    <span className={`mz-assunto mz-assunto--${assunto}`} aria-hidden="true">
+      {children}
+    </span>
+  );
+}
+
 /* ───────── Cartão de número ───────── */
 export interface CartaoProps {
   rotulo: string;
@@ -115,10 +127,17 @@ export interface CartaoProps {
   nota?: ReactNode;
   /** Um cartão por linha pode ser pintado para dar ênfase. */
   tom?: 'papel' | 'destaque' | 'tinta';
+  /** O ícone que guia o olho antes da leitura. Todo cartão tem. */
+  icone?: ReactNode;
+  /** Do que o número fala. Dá a cor do quadrado do ícone. */
+  assunto?: Assunto;
+  /** Sem dado: o número fica cinza e menor e o quadrado apaga, para o que tem valor saltar. */
+  semDado?: boolean;
 }
-export function Cartao({ rotulo, numero, unidade, nota, tom = 'papel' }: CartaoProps) {
+export function Cartao({ rotulo, numero, unidade, nota, tom = 'papel', icone, assunto = 'tempo', semDado }: CartaoProps) {
   return (
-    <div className={junta('mz-cartao', tom !== 'papel' && `mz-cartao--${tom}`)}>
+    <div className={junta('mz-cartao', tom !== 'papel' && `mz-cartao--${tom}`, semDado && 'mz-cartao--vazio')}>
+      {icone ? <IconeDeAssunto assunto={assunto}>{icone}</IconeDeAssunto> : null}
       <span className="mz-cartao__rotulo">{rotulo}</span>
       <span className="mz-cartao__numero">
         {numero}

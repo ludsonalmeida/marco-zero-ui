@@ -42,7 +42,7 @@ export function novas({ ic, I, botao, com }) {
     .map(([d, v]) => `<div class="mz-barra${v >= META ? ' mz-barra--bateu' : ''}"><span class="mz-barra__dia">${d}</span><span class="mz-barra__trilho"><span class="mz-barra__cheio" style="width:${(v / TETO) * 100}%"></span></span><span class="mz-barra__valor">${v}</span><span class="mz-barra__nota">${v >= META ? 'bateu' : `faltou ${META - v}`}</span></div>`)
     .join('')}<span class="mz-barras__meta"><span>meta 40</span></span></div></div>`;
 
-  const cartao = (rotulo, numero, unidade, nota, cls = '') => `<div class="mz-cartao ${cls}"><span class="mz-cartao__rotulo">${rotulo}</span><span class="mz-cartao__numero">${numero}<small>${unidade}</small></span><span class="mz-cartao__nota">${nota}</span></div>`;
+  const cartao = (rotulo, numero, unidade, nota, cls = '', icone = '', assunto = 'tempo') => `<div class="mz-cartao ${cls}">${icone ? `<span class="mz-assunto mz-assunto--${assunto}">${icone}</span>` : ''}<span class="mz-cartao__rotulo">${rotulo}</span><span class="mz-cartao__numero">${numero}<small>${unidade}</small></span><span class="mz-cartao__nota">${nota}</span></div>`;
   const item = (icone, texto, cls = '') => `<li class="mz-item ${cls}" role="menuitem"><span class="mz-item__icone">${icone}</span><span class="mz-item__texto">${texto}</span></li>`;
   const marcar = (texto, { ligado = false, cls = '', extra = '' } = {}) => `<label class="mz-marcar ${cls}"><input type="checkbox"${ligado ? ' checked' : ''}${extra}><span class="mz-marcar__caixa">${I.certo}</span>${texto}</label>`;
   const opcao = (titulo, apoio, ligado = false) => `<label class="mz-opcao"><input type="radio" name="aviso"${ligado ? ' checked' : ''}><span class="mz-opcao__bola"></span><span class="mz-opcao__texto"><strong>${titulo}</strong><span>${apoio}</span></span></label>`;
@@ -161,12 +161,19 @@ export function novas({ ic, I, botao, com }) {
 - Valor sugerido pela IA tem cara diferente do valor confirmado pela pessoa.`,
     },
     {
-      nome: 'Cartao', grupo: 'Dados', altura: 200,
-      corpo: `<div class="mz-cartoes">${cartao('reservas de hoje', '6', '', '2 a mais que na segunda passada')}${cartao('pessoas esperadas', '32', '', 'maior mesa: 10 pessoas', 'mz-cartao--destaque')}${cartao('já chegaram', '2', 'de 6', 'próxima às 19h30', 'mz-cartao--tinta')}</div>`,
+      nome: 'Cartao', grupo: 'Dados', altura: 420,
+      corpo: `<div class="mz-cartoes">${cartao('reservas de hoje', '6', '', '2 a mais que na segunda passada', '', K.agenda, 'resultado')}${cartao('pessoas esperadas', '32', '', 'maior mesa: 10 pessoas', '', K.pessoas, 'pessoas')}${cartao('já chegaram', '2', 'de 6', 'próxima às 19h30', '', K.relogio, 'atividade')}${cartao('gasto com avisos', 'R$ 12,60', '', '28 avisos por WhatsApp', '', K.enviar, 'dinheiro')}${cartao('avaliações', 'sem dado', '', 'a pesquisa sai depois das 22h', 'mz-cartao--vazio', K.nota, 'tempo')}</div>`,
       fundo: 'var(--mz-nevoa)',
       guia: `Cartão de número mostra um número que resume a tela, com o contexto embaixo.
 
-**Você entrega:** o rótulo, o número, a unidade e uma frase que diz se isso é bom ou ruim.
+**Você entrega:** o rótulo, o número, a unidade, uma frase que diz se isso é bom ou ruim, o ícone e o assunto.
+
+**Assuntos, pela cor do quadrado do ícone**
+- \`pessoas\`: gente que entra, segue, se inscreve. Azul.
+- \`atividade\`: o que as pessoas fizeram, como assistir e clicar. Verde claro.
+- \`dinheiro\`: gasto, custo, verba. Tinta.
+- \`resultado\`: o número que a tela existe para mostrar. Um por faixa, na cor de destaque.
+- \`tempo\`: data, prazo e o que é neutro. Cinza.
 
 **Regras**
 - O número vai grande, em peso 900. O rótulo vai na letra de máquina.
@@ -174,7 +181,10 @@ export function novas({ ic, I, botao, com }) {
 - Número que é soma de partes mostra as partes: "30 pessoas: 25 adultos e 5 crianças".
 - O número anima do valor antigo para o novo.
 - Nunca use número de enfeite. Cada cartão responde uma pergunta de quem abre a tela.
-- Numa faixa de cartões, todos os números têm o mesmo tamanho e começam na mesma linha, com rótulo de uma ou de duas linhas.
+- Todo cartão tem o ícone no quadrado. É ele que guia o olho antes da leitura.
+- Sem dado: use \`semDado\`. O número fica cinza e menor, e o quadrado apaga.
+- O rótulo tem até três palavras e a frase de apoio até duas linhas.
+- Numa faixa de cartões, todos os números têm o mesmo tamanho e começam na mesma linha. O rótulo cabe em uma linha.
 - O número nunca passa da largura do cartão: ele encolhe junto com ela.`,
     },
     {
