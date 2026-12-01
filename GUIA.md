@@ -958,6 +958,40 @@ export function TelaReservas({ comTopo = true, dentro = false }: { comTopo?: boo
 }
 ```
 
+## O estilo de página da tela de prova
+
+As classes que começam com `tela` (`tela`, `tela-miolo`, `tela-cabeca`, `tela-barra` e as outras) cuidam só de posição e respiro da página e **não vêm no pacote**. Copie este CSS para um arquivo do seu projeto e importe na entrada, depois do `marco-zero-ui/estilo.css`. Sem ele a tela fica sem largura, sem respiro e sem a barra de filtros alinhada.
+
+```css
+html, body { margin: 0; background: var(--nevoa); }
+body { font-family: var(--font-sans); color: var(--tinta); }
+
+/* tela de prova */
+.tela { min-height: 100dvh; }
+.tela--dentro { border-radius: var(--raio-g); overflow: hidden; }
+.tela--solta { min-height: 0; padding-bottom: 8px; }
+.tela--solta .tela-criar { position: static; padding: 0; background: none; }
+.tela-miolo { max-width: 1180px; margin: 0 auto; padding: 32px; }
+.tela-cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 24px; }
+.tela-resumo { margin: 8px 0 0; color: var(--tinta-suave); }
+.tela-barra { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.tela-busca { width: 280px; }
+.tela-unidade { width: 220px; }
+.tela-filtro { margin-left: auto; max-width: 100%; overflow-x: auto; }
+@media (max-width: 720px) {
+  .tela-miolo { padding: 20px 16px 104px; }
+  .tela-cabeca { margin-bottom: 16px; }
+  .tela-busca, .tela-unidade { width: 100%; }
+  .tela-filtro { margin-left: 0; width: 100%; }
+  /* a ação principal desce para a base, ao alcance do polegar, e fica fixa */
+  .tela-criar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--nevoa) 72%, transparent); }
+  .tela-criar .mz-botao { width: 100%; }
+  .mz-avisos { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+```
+
+Projeto novo do Vite traz `src/index.css` e `src/App.css` com cor, fonte e modo escuro próprios. Apague os dois e tire os imports antes de montar a tela.
+
 # O livro da marca
 
 Você fala a tela. Ela sai pronta.

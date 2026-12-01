@@ -117,6 +117,10 @@ avisar({ tom: 'erro', texto: 'A reserva não foi gravada. O que você digitou co
 
 const marca = readFileSync(join(RAIZ, 'documento', 'project', 'README.md'), 'utf8').trim();
 const telaDeProva = readFileSync(join(RAIZ, 'exemplos', 'src', 'TelaReservas.tsx'), 'utf8').trim();
+// o estilo de página da tela de prova mora em exemplos.css e não vai no pacote: o guia leva ele escrito
+const cssExemplos = readFileSync(join(RAIZ, 'exemplos', 'src', 'exemplos.css'), 'utf8');
+const estiloDaTela = cssExemplos.slice(cssExemplos.indexOf('/* tela de prova */'), cssExemplos.indexOf('/* página de exemplos */')).trim();
+const estiloDaPagina = `\n## O estilo de página da tela de prova\n\nAs classes que começam com \`tela\` (\`tela\`, \`tela-miolo\`, \`tela-cabeca\`, \`tela-barra\` e as outras) cuidam só de posição e respiro da página e **não vêm no pacote**. Copie este CSS para um arquivo do seu projeto e importe na entrada, depois do \`marco-zero-ui/estilo.css\`. Sem ele a tela fica sem largura, sem respiro e sem a barra de filtros alinhada.\n\n\`\`\`css\nhtml, body { margin: 0; background: var(--nevoa); }\nbody { font-family: var(--font-sans); color: var(--tinta); }\n\n${estiloDaTela}\n\`\`\`\n\nProjeto novo do Vite traz \`src/index.css\` e \`src/App.css\` com cor, fonte e modo escuro próprios. Apague os dois e tire os imports antes de montar a tela.\n`;
 
 let s = `# Guia do Marco Zero UI para o Claude
 
@@ -194,6 +198,6 @@ for (const [nome, pasta, g, exemplo, regrasDaqui] of PECAS) {
   }
   s += `\n## ${nome}\n\n\`\`\`tsx\n${exemplo}\n\`\`\`\n\n${pasta ? regras(pasta) : regrasDaqui}\n`;
 }
-s += `\n# A tela de prova, inteira\n\nÉ a referência de como juntar as peças. Fica em \`exemplos/src/TelaReservas.tsx\`.\n\n\`\`\`tsx\n${telaDeProva}\n\`\`\`\n\n# O livro da marca\n\n${marca}\n`;
+s += `\n# A tela de prova, inteira\n\nÉ a referência de como juntar as peças. Fica em \`exemplos/src/TelaReservas.tsx\`.\n\n\`\`\`tsx\n${telaDeProva}\n\`\`\`\n${estiloDaPagina}\n# O livro da marca\n\n${marca}\n`;
 writeFileSync(join(RAIZ, 'GUIA.md'), s, 'utf8');
 console.log('GUIA.md:', PECAS.length, 'peças,', Math.round(s.length / 1024), 'kB');

@@ -205,8 +205,8 @@
   .mz-tabela tr.mz-linha--perigo td.mz-col-chave { color: var(--mz-suave); }
   /* 3. o estado, no canto */
   .mz-tabela td.mz-col-estado { order: 3; position: absolute; top: 20px; right: 16px; }
-  /* 4. os detalhes, numa faixa só */
-  .mz-tabela td:not(.mz-col-marco, .mz-col-chave, .mz-col-estado, .mz-col-acao) { flex: 1 1 0; min-width: 72px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--mz-linha); font: 600 16px/24px var(--mz-sans); }
+  /* 4. os detalhes, numa faixa só: todos esticam até a mesma altura, para a linha de cima ficar reta mesmo com texto de duas linhas */
+  .mz-tabela td:not(.mz-col-marco, .mz-col-chave, .mz-col-estado, .mz-col-acao) { flex: 1 1 0; align-self: stretch; min-width: 72px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--mz-linha); font: 600 16px/24px var(--mz-sans); }
   .mz-tabela td.mz-col-numero:not(.mz-col-marco) { font: 600 16px/24px var(--mz-mono); }
   /* 5. a ação, com a força de botão principal */
   .mz-tabela td.mz-col-acao { order: 5; flex: 1 1 100%; width: auto; margin-top: 14px; }
