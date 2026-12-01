@@ -1,0 +1,1 @@
+import{b7 as s,aM as e,b8 as t,b9 as a,be as o}from"./TelaReservas-BDKGA2NT.js";s.createRoot(document.getElementById("root")).render(e.jsx(t,{locale:"pt-BR",children:e.jsx(a,{children:e.jsx(o,{})})}));
