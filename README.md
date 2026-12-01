@@ -53,9 +53,12 @@ No `index.html`, carregue as duas letras:
 |---|---|
 | Ações | `Botao`, `Menu` |
 | Entrada | `Campo`, `Busca`, `AreaTexto`, `CampoNumero`, `Seletor`, `Filtro`, `Chave`, `CaixaMarcar`, `Opcoes`, `Fichas`, `CampoData`, `EnvioArquivo`, `Comando` |
-| Dados | `Tabela`, `Selo`, `Vazio`, `Cartao`, `BarrasMeta`, `Progresso`, `Etapas`, `Paginacao`, `Esqueleto` |
+| Dados | `Tabela`, `Selo`, `Vazio`, `Cartao` (com `Cartoes` e `IconeDeAssunto`), `BarrasMeta`, `Progresso`, `Etapas`, `Paginacao`, `Esqueleto` |
 | Navegação | `Abas`, `BarraTopo`, `MenuLateral`, `BarraInferior` |
 | Retorno | `Janela`, `Avisos`, `Dica` |
+| Do painel | `Alerta`, `Recolhivel`, `CampoPeriodo`, `CampoDataHora`, `BotaoLink` |
+
+O [`GUIA.md`](GUIA.md) traz as 35, cada uma com exemplo de código e regras.
 
 ## O que só ele faz
 
@@ -85,4 +88,4 @@ No `index.html`, carregue as duas letras:
 
 ## Situação
 
-Versão 0.1, de 30/11/2026. Repositório privado e pacote ainda sem publicação no npm.
+Versão 0.1, de 30/11/2026. Repositório público. O pacote não está no npm: a instalação é direto do GitHub, com o comando de "Como usar".
