@@ -84,8 +84,7 @@ O [`GUIA.md`](GUIA.md) traz as 35, cada uma com exemplo de código e regras.
 - `src/motor.css`: o que só existe com a peça viva.
 - `src/*.tsx`: as peças.
 - `exemplos/`: a página de exemplos e a tela de prova.
-- `MARCO-ZERO.md`: o plano aprovado e as decisões.
 
 ## Situação
 
-Versão 0.1, de 30/11/2026. Repositório público. O pacote não está no npm: a instalação é direto do GitHub, com o comando de "Como usar".
+Versão 0.1, de 30/11/2026. Repositório público, com licença MIT (arquivo [`LICENSE`](LICENSE)): você pode usar, copiar e mudar, inclusive em projeto pago, mantendo o aviso de autoria. O pacote não está no npm: a instalação é direto do GitHub, com o comando de "Como usar".

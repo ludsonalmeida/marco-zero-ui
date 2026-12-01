@@ -4,3 +4,7 @@ prints/
 documento/ver/
 *.log
 *.tgz
+# diário interno do projeto: fica só na máquina
+MARCO-ZERO.md
+# gerador da capa de divulgação
+capa/
