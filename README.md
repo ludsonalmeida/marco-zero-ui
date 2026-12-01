@@ -5,13 +5,13 @@ Você fala a tela. Ela sai pronta.
 As 30 peças de tela do Marco Zero, com a cara do Marco Zero e a cor do aluno por cima. Por baixo rodam o React Aria, o motor gratuito de acessibilidade do Spectrum 2, e os ícones Lucide.
 
 - **Documento de UI:** fundamentos, peças desenhadas e regras, em https://claude.ai/artifact/12tfwueyCNK2PZjQjsnnv7 (privado).
-- **Página de exemplos:** `npm run exemplos` e abra a porta 5318.
+- **Página de exemplos:** https://ludsonalmeida.github.io/marco-zero-ui/ (as peças funcionando). Na sua máquina: `npm run exemplos` e abra a porta 5318.
 - **Guia para o Claude:** [`GUIA.md`](GUIA.md), com o exemplo de código e as regras de cada peça.
 
 ## Como usar
 
 ```bash
-npm install github:ludsonmane/marco-zero-ui lucide-react
+npm install github:ludsonalmeida/marco-zero-ui lucide-react
 ```
 
 ```tsx
