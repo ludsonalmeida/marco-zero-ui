@@ -1,4 +1,4 @@
-// A página de exemplos: as 30 peças vivas, a troca da cor de destaque e a tela de prova.
+// A página de exemplos: as 35 peças vivas, a troca da cor de destaque e a tela de prova.
 import { useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowLeftRight, Calendar, ChartColumn, CircleX, FileText, Hash, House, LayoutGrid, MapPin, MessageCircle, Pencil, Phone, Plus, Send, User, Users } from 'lucide-react';
@@ -131,7 +131,7 @@ function Galeria() {
       <main className="gal">
         <div className="gal-abre">
           <h1 className="mz-titulo-tela">Você fala a tela. Ela sai pronta.</h1>
-          <p>Estas são as 30 peças que o Claude usa para montar a sua tela. Todas funcionam: clique, digite e troque a cor para ver.</p>
+          <p>Estas são as 35 peças que o Claude usa para montar a sua tela. Todas funcionam: clique, digite e troque a cor para ver.</p>
         </div>
 
         <div className="gal-controle">
